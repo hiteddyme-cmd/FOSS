@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-title-el>Resource — FOSS</title>
+<meta name="description" content="Resource detail with official links, license and platform information.">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="resource">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="mark">/&gt;</span>FOSS<span class="tagline">discover.learn.create.free</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="software.html" data-nav="software">Software</a></li>
+        <li><a href="education.html" data-nav="education">Education</a></li>
+        <li><a href="courses.html" data-nav="courses">Courses</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="books.html" data-nav="books">Books</a></li>
+        <li><a href="search.html" data-nav="search">Trending</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <form class="header-search" role="search">
+        <input type="search" placeholder="Search resources…" aria-label="Search">
+        <button type="submit" aria-label="Submit search" data-icon="search"></button>
+      </form>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button data-theme="light" aria-label="Light theme" data-icon="sun"></button>
+        <button data-theme="dark" aria-label="Dark theme" data-icon="moon"></button>
+        <button data-theme="system" aria-label="System theme" data-icon="monitor"></button>
+      </div>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false" data-icon="menu"></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" aria-hidden="true">
+  <div class="scrim"></div>
+  <nav class="panel" aria-label="Mobile">
+    <button class="icon-btn close-drawer" aria-label="Close menu" data-icon="close"></button>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="software.html" data-nav="software">Software</a>
+    <a href="education.html" data-nav="education">Education</a>
+    <a href="courses.html" data-nav="courses">Courses</a>
+    <a href="resources.html" data-nav="resources">Resources</a>
+    <a href="books.html" data-nav="books">Books</a>
+    <a href="about.html" data-nav="about">About</a>
+  </nav>
+</div>
+
+<main id="main">
+  <div id="resource-root">
+    <!-- populated by js -->
+    <div class="container" style="padding:80px 0;text-align:center;color:var(--ink-faint);font-family:var(--font-mono);">
+      Loading resource…
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="mark">/&gt;</span>FOSS</a>
+        <p>Discover. Learn. Create. Free. A directory of verified free and open-source software and education.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="resources.html">Developer Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="suggest.html">Suggest Resource</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="suggest.html">Report a Problem</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#privacy">Privacy</a></li>
+          <li><a href="about.html#terms">Terms</a></li>
+          <li><a href="about.html#disclaimer">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FOSS. All linked resources remain the property of their respective owners.</span>
+      <span>Built with HTML, CSS &amp; JavaScript — no frameworks.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/resources.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  injectIcons();
+  await FOSSData.load();
+  const id = new URLSearchParams(window.location.search).get('id');
+  const r = FOSSData.byId(id);
+  const root = document.getElementById('resource-root');
+
+  if (!r) {
+    root.innerHTML = `
+      <div class="container" style="padding:100px 0;text-align:center;">
+        <div class="empty-state">
+          <div class="glyph">&empty;</div>
+          <h3>Resource not found</h3>
+          <p>It may have been removed, or the link is incorrect.</p>
+          <br>
+          <a class="btn btn-primary" href="search.html">Browse all resources</a>
+        </div>
+      </div>`;
+    return;
+  }
+
+  document.title = r.name + ' — FOSS';
+  document.querySelector('[data-title-el]').textContent = r.name + ' — FOSS';
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', r.description);
+
+  const b = badgeFor(r.access);
+  const initials = r.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+  const links = [];
+  if (r.officialUrl) links.push({ label: 'Official Website', url: r.officialUrl, primary: true });
+  if (r.downloadUrl) links.push({ label: 'Download', url: r.downloadUrl });
+  if (r.sourceUrl) links.push({ label: 'Source Code', url: r.sourceUrl });
+  if (r.documentationUrl) links.push({ label: 'Documentation', url: r.documentationUrl });
+
+  root.innerHTML = `
+    <div class="detail-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="category.html?cat=${encodeURIComponent(r.category)}">${escapeHtml(r.category)}</a> / ${escapeHtml(r.name)}</div>
+        <div class="detail-card">
+          <div class="detail-icon">${initials}</div>
+          <div class="detail-title">
+            <h1>${escapeHtml(r.name)}</h1>
+            <p class="desc">${escapeHtml(r.description)}</p>
+            <div class="detail-badges">
+              <span class="rcard-badge ${b.cls}">${b.label}</span>
+              <span class="rcard-badge" style="background:var(--code-bg);color:var(--ink-soft);">${escapeHtml(r.type)}</span>
+              ${r.verified ? `<span class="rcard-badge badge-free">${icon('check')} Verified Official Source</span>` : ''}
+            </div>
+          </div>
+          <div class="detail-actions">
+            ${links.filter(l => l.primary).map(l => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener">${l.label} ${icon('external')}</a>`).join('')}
+            ${links.filter(l => !l.primary).map(l => `<a class="btn btn-outline" href="${l.url}" target="_blank" rel="noopener">${l.label} ${icon('external')}</a>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container detail-grid">
+      <div>
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-label">Category</span><span class="spec-value"><a href="category.html?cat=${encodeURIComponent(r.category)}">${escapeHtml(r.category)}</a>${r.subcategory ? ' / ' + escapeHtml(r.subcategory) : ''}</span></div>
+          <div class="spec-row"><span class="spec-label">Type</span><span class="spec-value">${escapeHtml(r.type)}</span></div>
+          <div class="spec-row"><span class="spec-label">Access</span><span class="spec-value">${escapeHtml(r.access || '—')}</span></div>
+          <div class="spec-row"><span class="spec-label">License</span><span class="spec-value">${escapeHtml(r.license || '—')}</span></div>
+          ${r.platforms && r.platforms.length ? `<div class="spec-row"><span class="spec-label">Platforms</span><span class="spec-value">${r.platforms.map(p => `<span class="platform-pill">${escapeHtml(p)}</span>`).join('')}</span></div>` : ''}
+          ${r.tags && r.tags.length ? `<div class="spec-row"><span class="spec-label">Tags</span><span class="spec-value">${r.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join(' ')}</span></div>` : ''}
+          ${r.addedDate ? `<div class="spec-row"><span class="spec-label">Added</span><span class="spec-value">${formatDate(r.addedDate)}</span></div>` : ''}
+        </div>
+      </div>
+      <div class="side-panel">
+        <h4>Official Source</h4>
+        <div class="verify-note">
+          ${icon('stamp')}
+          <p>This listing has been checked and links only to ${escapeHtml(r.name)}'s own website or source repository — never a mirror, reupload, or third-party download bundler.</p>
+        </div>
+      </div>
+    </div>
+  `;
+  injectIcons(root);
+});
+</script>
+</body>
+</html>

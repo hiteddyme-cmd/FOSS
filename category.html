@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-title-el>Category — FOSS</title>
+<meta name="description" content="Browse a single category of free and open-source software and education resources.">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="category">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html"><span class="mark">/&gt;</span>FOSS<span class="tagline">discover.learn.create.free</span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="software.html" data-nav="software">Software</a></li>
+        <li><a href="education.html" data-nav="education">Education</a></li>
+        <li><a href="courses.html" data-nav="courses">Courses</a></li>
+        <li><a href="resources.html" data-nav="resources">Resources</a></li>
+        <li><a href="books.html" data-nav="books">Books</a></li>
+        <li><a href="search.html" data-nav="search">Trending</a></li>
+        <li><a href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <form class="header-search" role="search">
+        <input type="search" placeholder="Search resources…" aria-label="Search">
+        <button type="submit" aria-label="Submit search" data-icon="search"></button>
+      </form>
+      <div class="theme-toggle" role="group" aria-label="Theme">
+        <button data-theme="light" aria-label="Light theme" data-icon="sun"></button>
+        <button data-theme="dark" aria-label="Dark theme" data-icon="moon"></button>
+        <button data-theme="system" aria-label="System theme" data-icon="monitor"></button>
+      </div>
+      <button class="hamburger" aria-label="Open menu" aria-expanded="false" data-icon="menu"></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" aria-hidden="true">
+  <div class="scrim"></div>
+  <nav class="panel" aria-label="Mobile">
+    <button class="icon-btn close-drawer" aria-label="Close menu" data-icon="close"></button>
+    <a href="index.html" data-nav="home">Home</a>
+    <a href="software.html" data-nav="software">Software</a>
+    <a href="education.html" data-nav="education">Education</a>
+    <a href="courses.html" data-nav="courses">Courses</a>
+    <a href="resources.html" data-nav="resources">Resources</a>
+    <a href="books.html" data-nav="books">Books</a>
+    <a href="about.html" data-nav="about">About</a>
+  </nav>
+</div>
+
+<main id="main">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / Categories / <span data-cat-crumb>…</span></div>
+      <span class="eyebrow">Category</span>
+      <h1 data-cat-title>Loading…</h1>
+      <p class="desc" data-cat-desc></p>
+      <p class="result-count" data-search-count></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+      <button class="btn btn-outline filter-toggle-mobile" style="margin-bottom:16px;">Filters &amp; Sort</button>
+      <div class="browse-layout">
+        <aside class="filters">
+          <button class="clear-filters">Clear all filters</button>
+        </aside>
+        <div>
+          <div class="toolbar">
+            <span></span>
+            <select class="sort-select" id="sort-select">
+              <option value="relevance">Sort: Featured first</option>
+              <option value="name-asc">Name A–Z</option>
+              <option value="name-desc">Name Z–A</option>
+              <option value="newest">Newest added</option>
+              <option value="trending">Trending</option>
+            </select>
+          </div>
+          <div class="results-grid" data-mount="results"></div>
+          <div class="load-more-wrap" data-load-more-wrap style="display:none;">
+            <button class="btn btn-outline" data-load-more>Load more</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="mark">/&gt;</span>FOSS</a>
+        <p>Discover. Learn. Create. Free. A directory of verified free and open-source software and education.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="software.html">Software</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="books.html">Books</a></li>
+          <li><a href="resources.html">Developer Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="suggest.html">Suggest Resource</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="suggest.html">Report a Problem</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#privacy">Privacy</a></li>
+          <li><a href="about.html#terms">Terms</a></li>
+          <li><a href="about.html#disclaimer">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 FOSS. All linked resources remain the property of their respective owners.</span>
+      <span>Built with HTML, CSS &amp; JavaScript — no frameworks.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/resources.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/app.js"></script>
+<script src="js/filters.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  injectIcons();
+  await FOSSData.load();
+  const cat = new URLSearchParams(window.location.search).get('cat') || '';
+  document.querySelectorAll('[data-cat-title]').forEach(el => el.textContent = cat || 'Unknown category');
+  document.querySelectorAll('[data-cat-crumb]').forEach(el => el.textContent = cat || '—');
+  document.querySelector('[data-title-el]').textContent = (cat || 'Category') + ' — FOSS';
+  const meta = CATEGORY_META[cat];
+  document.querySelectorAll('[data-cat-desc]').forEach(el => el.textContent = meta ? meta.desc : 'Free and open resources in this category.');
+
+  const browse = new FOSSBrowse({
+    getBase: () => FOSSData.byCategory(cat),
+    mount: '[data-mount="results"]',
+    countSel: '[data-search-count]',
+    filtersSel: '.filters',
+    sortSel: '#sort-select',
+    facets: ['type', 'access', 'platforms', 'license'],
+    pageSize: 12,
+  });
+  browse.init();
+});
+</script>
+</body>
+</html>

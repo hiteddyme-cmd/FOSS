@@ -1,0 +1,84 @@
+/* ==========================================================================
+   FOSS — Theme Tokens
+   Design concept: an open card-catalog. Every resource is an index card
+   pulled from an archive, stamped "OFFICIAL SOURCE" when verified.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  /* type */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* radii / rhythm */
+  --radius-card: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+
+  --shadow-card: 0 1px 2px rgba(20,25,15,.06), 0 8px 24px -12px rgba(20,25,15,.18);
+  --shadow-pop: 0 20px 60px -20px rgba(20,25,15,.35);
+
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------------- Light (default) ---------------- */
+:root,
+[data-theme="light"]{
+  --bg: #EEF0E6;
+  --bg-elevated: #FCFCF8;
+  --bg-sunken: #E2E5D6;
+  --ink: #171A15;
+  --ink-soft: #565B4C;
+  --ink-faint: #8B917E;
+  --line: #CDD1BE;
+  --line-strong: #A9AF97;
+
+  --accent: #1F6F50;         /* archive green — verified / primary action */
+  --accent-ink: #0F3F2C;
+  --accent-soft: #DCEAE0;
+
+  --gold: #B4842A;           /* featured / trending */
+  --gold-soft: #F1E4C6;
+
+  --stamp: #B0492A;          /* paid / warning ink */
+  --stamp-soft: #F3DFD4;
+
+  --code-bg: #E4E7D8;
+}
+
+[data-theme="dark"]{
+  --bg: #10130E;
+  --bg-elevated: #191D14;
+  --bg-sunken: #0A0C08;
+  --ink: #EBEEE0;
+  --ink-soft: #A7AD97;
+  --ink-faint: #6E7462;
+  --line: #2B3122;
+  --line-strong: #3C4430;
+
+  --accent: #57B98A;
+  --accent-ink: #C9EBD8;
+  --accent-soft: #17301F;
+
+  --gold: #E3B85B;
+  --gold-soft: #332A13;
+
+  --stamp: #E38C67;
+  --stamp-soft: #362119;
+
+  --code-bg: #171B12;
+
+  --shadow-card: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.55);
+  --shadow-pop: 0 24px 70px -20px rgba(0,0,0,.7);
+}

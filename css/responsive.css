@@ -1,0 +1,52 @@
+/* ==========================================================================
+   FOSS — Responsive Rules
+   Desktop: 4-up  |  Tablet: 2-up  |  Mobile: 1-up
+   ========================================================================== */
+
+/* ---------------- Tablet ---------------- */
+@media (max-width: 1024px){
+  .cat-grid{ grid-template-columns: repeat(2, 1fr); }
+  .card-grid{ grid-template-columns: repeat(2, 1fr); }
+  .results-grid{ grid-template-columns: repeat(2, 1fr); }
+  .footer-grid{ grid-template-columns: 1fr 1fr; }
+  .header-search{ width: 200px; }
+  .detail-grid{ grid-template-columns: 1fr; }
+  .two-col-check{ grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px){
+  .main-nav{ display: none; }
+  .hamburger{
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--line);
+    background: var(--bg-elevated); cursor: pointer;
+  }
+  .header-search{ display: none; }
+  .logo .tagline{ display: none; }
+  .browse-layout{ grid-template-columns: 1fr; }
+  .filters{ display: none; position: fixed; inset: 0; z-index: 210; border-radius: 0;
+    overflow-y: auto; top: 0; }
+  .filters.open{ display: block; }
+  .filter-toggle-mobile{
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .detail-card{ grid-template-columns: 1fr; text-align: left; }
+  .detail-actions{ width: 100%; }
+}
+
+/* ---------------- Mobile ---------------- */
+@media (max-width: 640px){
+  .container{ padding: 0 var(--space-4); }
+  .cat-grid, .card-grid, .results-grid{ grid-template-columns: 1fr; }
+  .footer-grid{ grid-template-columns: 1fr; gap: var(--space-5); }
+  .hero{ padding: var(--space-7) 0 var(--space-6); }
+  .search-box{ flex-wrap: wrap; padding: 14px; border-radius: var(--radius-card); }
+  .search-box input{ width: 100%; padding: 6px 0; }
+  .btn-search{ width: 100%; justify-content: center; margin-top: 6px; }
+  .section{ padding: var(--space-7) 0; }
+  .section-head{ flex-direction: column; align-items: flex-start; }
+  .form-two{ grid-template-columns: 1fr; }
+  .trend-row{ grid-template-columns: 36px 1fr auto; }
+  .trend-cat{ display: none; }
+  .footer-bottom{ flex-direction: column; align-items: flex-start; }
+}
